@@ -1,7 +1,13 @@
-﻿macro(LMATH_CHECK_FOR_AVX2)
+﻿function(LMATH_CHECK_FOR_AVX2)
 	include(CheckCXXSourceRuns)
 
 	set(CMAKE_REQUIRED_FLAGS)
+
+	if(CMAKE_OSX_ARCHITECTURES STREQUAL "arm64" OR CMAKE_SYSTEM_PROCESSOR MATCHES "arm64|aarch64")
+		set(HAVE_AVX FALSE)
+		set(HAVE_AVX2 FALSE)
+		return()
+	endif()
 
 	if(MSVC)
 		set(CMAKE_REQUIRED_FLAGS "/arch:AVX")
@@ -40,4 +46,4 @@
 		HAVE_AVX2)
 
 	set(CMAKE_REQUIRED_FLAGS)
-endmacro()
+endfunction()
